@@ -11,5 +11,5 @@ test("rejects a bad id", () => {
 })
 
 test("rejects amounts over 100000", () => {
-  asserts.ok(!validateClaim({id: "CLM-123456", amount: 150000}).valid);
+  assert.ok(!validateClaim({id: "CLM-123456", amount: 150000}).valid);
 })
