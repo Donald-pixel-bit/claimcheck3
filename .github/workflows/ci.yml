@@ -1,0 +1,26 @@
+name: CI
+on: 
+  push:
+    branches: [main]
+  pull_request:
+permissions: 
+  contents: read
+jobs:
+  test:
+    name: Test (Node ${{ matrix.node }})
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        node: [22, 24]
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version: ${{ matrix.node }}
+      - run: node --test 2>&1 | tee results.txt
+        shell: bash
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: results-node${{ matrix.node }}
+          path: results.txt
