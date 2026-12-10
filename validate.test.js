@@ -9,3 +9,7 @@ test("accepts a valid claim", () => {
 test("rejects a bad id", () => {
   assert.ok(!validateClaim({ id: "123", amount: 250 }). valid);
 })
+
+test("rejects amounts over 100000", () => {
+  assert.ok(!validateClaim({id: "CLM-123456", amount: 150000}).valid);
+})
